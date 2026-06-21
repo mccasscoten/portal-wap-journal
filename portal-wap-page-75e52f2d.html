@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开云 · 稳定入口与使用指引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1e1e2a;
+            line-height: 1.6;
+        }
+
+        /* 深色头图 (hero) */
+        .hero {
+            background: linear-gradient(145deg, #0d0d1a 0%, #1c1c30 100%);
+            color: #f2f0f0;
+            padding: 5rem 2rem 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: #ffffff;
+            border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            background: rgba(255, 215, 100, 0.12);
+            padding: 0 0.3rem;
+            border-left: 3px solid #e8b849;
+            border-right: 3px solid #e8b849;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 1rem auto 0;
+            font-size: 1.08rem;
+            color: #cbcbe0;
+            line-height: 1.7;
+        }
+
+        .hero .tag-line {
+            margin-top: 1.8rem;
+            display: inline-block;
+            background: #2a2a44;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #e0d9c0;
+            letter-spacing: 0.5px;
+        }
+
+        /* 浅色正文区 */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.8rem 2rem 2rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e1e2a;
+            margin-bottom: 1.6rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #e8b849;
+            display: inline-block;
+        }
+
+        /* 优势区 – 三列卡片 */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 1.2rem 0 1.8rem;
+        }
+
+        .advantage-card {
+            background: #f7f7fc;
+            border-radius: 20px;
+            padding: 1.8rem 1.4rem;
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .advantage-card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 20, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .advantage-card h3 {
+            font-size: 1.24rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #232338;
+        }
+
+        .advantage-card h3 i {
+            display: inline-block;
+            width: 26px;
+            color: #e8b849;
+        }
+
+        .advantage-card p {
+            color: #3b3b4f;
+            font-size: 0.98rem;
+        }
+
+        /* 说明区 (双栏) */
+        .explain-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin: 2rem 0 1.8rem;
+        }
+
+        .explain-block {
+            flex: 1 1 280px;
+        }
+
+        .explain-block h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #1e1e2a;
+        }
+
+        .explain-block ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .explain-block ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.2rem;
+            position: relative;
+            color: #2f2f42;
+        }
+
+        .explain-block ul li::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #e8b849;
+            font-size: 0.7rem;
+            top: 0.2rem;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            background: #f3f3fa;
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            margin: 2.5rem 0 1.8rem;
+        }
+
+        .faq-mini .faq-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #dddee8;
+        }
+
+        .faq-mini .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-mini .question {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1b1b2b;
+        }
+
+        .faq-mini .answer {
+            font-size: 0.95rem;
+            color: #4a4a60;
+            line-height: 1.5;
+        }
+
+        .faq-see-more {
+            margin-top: 1rem;
+            text-align: right;
+            font-size: 0.93rem;
+        }
+
+        /* 底部链接区 */
+        .footer-links {
+            margin: 2.5rem 0 1rem;
+            padding: 2rem 0 1.2rem;
+            border-top: 1px solid #e0e0ec;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem 0.6rem;
+        }
+
+        .footer-links .link-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+        }
+
+        .footer-links a {
+            color: #2f2f50;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .footer-links a:hover {
+            color: #e8b849;
+            border-bottom: 1px solid #e8b849;
+        }
+
+        .footer-links .emphasis-link a {
+            font-weight: 600;
+            background: #e8b849;
+            color: #191926;
+            padding: 0.35rem 1.4rem;
+            border-radius: 40px;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .footer-links .emphasis-link a:hover {
+            background: #dba735;
+            color: #0d0d18;
+            border-bottom: none;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #70708a;
+            letter-spacing: 0.2px;
+        }
+
+        /* 句子内链接强调色 */
+        .inline-link {
+            color: #c48b2e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 600;
+        }
+
+        .inline-link:hover {
+            color: #a8731f;
+        }
+
+        /* 响应式 */
+        @media (max-width: 850px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .advantage-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .advantage-card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .explain-wrapper {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .faq-mini {
+                padding: 1.3rem 1.2rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-links .link-group {
+                gap: 0.8rem 1.5rem;
+            }
+
+            .footer-links .emphasis-link {
+                margin-top: 0.2rem;
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 1.2rem 2.8rem;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .section {
+                padding: 1.8rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+
+            .faq-mini .question {
+                font-size: 0.93rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- hero 深色头图 -->
+<section class="hero">
+    <h1><span>开云</span> · 稳定入口与说明</h1>
+    <p>面向需要高效访问的用户，提供一致的登录路径和功能概述。页面信息聚焦于使用方式、访问要点及常见疑问，帮助您快速了解平台。</p>
+    <div class="tag-line">当前入口 · 清晰指引</div>
+</section>
+
+<!-- 正文浅色区域 -->
+<main class="section">
+
+    <!-- 优势区 (三卡片) -->
+    <h2 class="section-title">为什么关注稳定入口</h2>
+    <div class="advantage-grid">
+        <div class="advantage-card">
+            <h3><i>→</i> 持续可达</h3>
+            <p>基于长期维护的访问路径，减少因网络变动或地址迁移导致的中断。单一固定入口便于保存与记忆。</p>
+        </div>
+        <div class="advantage-card">
+            <h3><i>→</i> 减少重复验证</h3>
+            <p>统一跳转流程，避免在不同页面间反复登录或确认身份。操作路径清晰，日常使用更直接。</p>
+        </div>
+        <div class="advantage-card">
+            <h3><i>→</i> 信息透明</h3>
+            <p>页面内汇总了基本功能模块与使用须知，无需在多个页面间跳转查找，降低信息遗漏可能。</p>
+        </div>
+    </div>
+
+    <!-- 说明区 (双栏) -->
+    <h2 class="section-title">页面功能说明</h2>
+    <div class="explain-wrapper">
+        <div class="explain-block">
+            <h4>基础操作</h4>
+            <ul>
+                <li>通过主链接进入服务首页，完成身份验证后即可使用核心功能</li>
+                <li>页面支持常规的账户设置、记录查看与消息通知</li>
+                <li>建议将当前入口添加至浏览器收藏夹，以保持稳定访问</li>
+            </ul>
+        </div>
+        <div class="explain-block">
+            <h4>使用建议</h4>
+            <ul>
+                <li>避免通过未被确认的第三方链接或镜像站点访问</li>
+                <li>如遇页面加载延迟，可稍后重试或检查本地网络环境</li>
+                <li>定期清理浏览器缓存可减少显示异常的可能性</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <h4 style="margin-bottom: 0.6rem; font-weight: 600;">常见问题摘要</h4>
+        <div class="faq-item">
+            <span class="question">如何确认当前使用的是稳定入口？</span>
+            <span class="answer">推荐直接使用本页提供的地址：<a href="https://portal-wap-kai-yun.com" class="inline-link">开云</a>，该链接指向经过验证的统一入口页面。</span>
+        </div>
+        <div class="faq-item">
+            <span class="question">访问时是否需要额外软件或配置？</span>
+            <span class="answer">通常无需。保持浏览器为较新版本，允许正常的 Cookie 及 JavaScript 即可。具体以页面实际提示为准。</span>
+        </div>
+        <div class="faq-item">
+            <span class="question">如果遇到无法加载该怎么办？</span>
+            <span class="answer">检查网络连通性，尝试更换网络环境，或稍后重试。建议从本页面复制链接，避免手动输入出错。</span>
+        </div>
+        <div class="faq-see-more">
+            <span style="color: #3b3b58; font-size: 0.9rem;">更多说明请参见站内帮助文档</span>
+        </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div class="footer-links">
+        <div class="link-group">
+            <a href="#">隐私说明</a>
+            <a href="#">使用条款</a>
+            <a href="#">联系支持</a>
+            <a href="#">更新日志</a>
+        </div>
+        <div class="emphasis-link">
+            <a href="https://portal-wap-kai-yun.com">开云</a>
+        </div>
+    </div>
+    <div class="footer-note">
+        本页面仅提供入口说明与使用参考，所有操作请以实际服务页面为准。
+    </div>
+
+</main>
+
+</body>
+</html>
