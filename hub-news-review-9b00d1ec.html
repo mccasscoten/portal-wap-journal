@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 信息索引与资料整理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+            background-color: #f7f3ee;
+            color: #2f2c29;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fefcf9;
+            padding: 3rem 2.5rem;
+            border-radius: 28px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        /* hero 模块 — 简洁主视觉 */
+        .hero {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e3dbd0;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+            color: #1f1b17;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #6b6158;
+            margin-top: 0.75rem;
+            border-left: 4px solid #b5a18c;
+            padding-left: 1rem;
+            background: #f5efe9;
+            padding: 0.8rem 1rem 0.8rem 1.2rem;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* 信息卡片网格 — 用途卡片 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e7ddd2;
+            border-radius: 20px;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h3 {
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #2f2c29;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #5a5148;
+        }
+
+        .card .badge {
+            display: inline-block;
+            background: #ece4db;
+            color: #4a3f37;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            margin-top: 0.6rem;
+        }
+
+        /* 适合人群区块（侧边引用感） */
+        .audience-block {
+            background: #f3ede6;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .audience-block::before {
+            content: "▍";
+            font-size: 3rem;
+            color: #b5a18c;
+            position: absolute;
+            left: 1rem;
+            top: 0.5rem;
+            opacity: 0.3;
+        }
+
+        .audience-block h2 {
+            font-weight: 500;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #2b2622;
+        }
+
+        .audience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .audience-tags span {
+            background: #ffffffd6;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid #d7cbbd;
+            color: #3c3530;
+        }
+
+        /* 自然链接段落 + 引用块 */
+        .natural-link-section {
+            background: #f9f5f0;
+            padding: 1.8rem 2rem;
+            border-radius: 24px;
+            margin: 2rem 0;
+            border-left: 6px solid #b5a18c;
+        }
+
+        .natural-link-section p {
+            margin-bottom: 0.8rem;
+            font-size: 0.98rem;
+        }
+
+        .natural-link-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .inline-link {
+            color: #7d5f44;
+            text-decoration: none;
+            border-bottom: 1px solid #cfbba8;
+            font-weight: 450;
+        }
+
+        .inline-link:hover {
+            color: #4d382a;
+            border-bottom-color: #4d382a;
+        }
+
+        /* 提示框 / 引用摘要 */
+        .tip-box {
+            background: #ede5db;
+            border-radius: 16px;
+            padding: 1.2rem 1.6rem;
+            margin: 1.8rem 0 0.8rem;
+            font-size: 0.95rem;
+            display: flex;
+            gap: 0.6rem;
+            align-items: baseline;
+        }
+
+        .tip-box strong {
+            font-weight: 500;
+            color: #4d3b2c;
+        }
+
+        /* FAQ摘要 */
+        .faq-mini {
+            margin: 2.5rem 0 1rem;
+            border-top: 1px solid #e3dbd0;
+            padding-top: 2rem;
+        }
+
+        .faq-mini h2 {
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #e2d6c9;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item .q {
+            font-weight: 450;
+            color: #3b332d;
+        }
+
+        .faq-item .a {
+            color: #5a5148;
+            font-size: 0.92rem;
+            margin-top: 0.2rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .page {
+                padding: 1.8rem 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .audience-block,
+            .natural-link-section {
+                padding: 1.3rem;
+            }
+
+            .tip-box {
+                flex-direction: column;
+            }
+        }
+
+        footer {
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #8b7e73;
+            text-align: center;
+            border-top: 1px solid #e3dbd0;
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- hero 主视觉 -->
+    <div class="hero">
+        <h1>爱游戏 · 信息整理与资料索引</h1>
+        <div class="sub">
+            围绕游戏行业的内容聚合方向，以结构化卡片、人群标签和引用笔记的形式，梳理常用信息节点。
+        </div>
+    </div>
+
+    <!-- 用途卡片 grid -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>📋 快讯归档</h3>
+            <p>按时间线整理行业动态、游戏版本更新与活动记录，方便回溯关键节点。</p>
+            <span class="badge">资料属性</span>
+        </div>
+        <div class="card">
+            <h3>🧩 专题索引</h3>
+            <p>围绕特定类型或主题（独立游戏、模拟经营、冷门重制）建立分类索引卡片。</p>
+            <span class="badge">常用工具</span>
+        </div>
+        <div class="card">
+            <h3>📎 参考链接库</h3>
+            <p>收集开发日志、采访译文、数据报告等外部资料，统一做摘要与来源备注。</p>
+            <span class="badge">信息节点</span>
+        </div>
+        <div class="card">
+            <h3>📌 备注看板</h3>
+            <p>轻量记录方式，用于标注待查细节、版本差异或社区观点片段。</p>
+            <span class="badge">辅助功能</span>
+        </div>
+    </div>
+
+    <!-- 适合人群区块 -->
+    <div class="audience-block">
+        <h2>适合这些信息使用者</h2>
+        <div class="audience-tags">
+            <span>内容编辑</span>
+            <span>游戏资料整理者</span>
+            <span>兴趣研究者</span>
+            <span>小型项目组</span>
+            <span>玩家社区管理员</span>
+            <span>行业观察者</span>
+        </div>
+        <p style="margin-top: 1rem; color: #4f443b; font-size: 0.9rem;">
+            偏向信息密度中等、结构清晰的索引方式，适合需要快速建立资料框架而非深度娱乐的场景。
+        </p>
+    </div>
+
+    <!-- 自然链接段落 + 引用块 (嵌入爱游戏链接) -->
+    <div class="natural-link-section">
+        <p>
+            如果希望进一步了解某款游戏的版本脉络或社区索引方法，可以参考由同一方向整理的
+            <a href="https://hub-news-igame.com" class="inline-link">爱游戏</a>
+            站点内部分析栏，其资料结构采用卡片式归档，方便直接取用。
+        </p>
+        <p>
+            在持续的信息整理中，我们发现将事件、评述、开发节点按主题归类，比单纯的时间线更具参考价值。
+            例如，对于某个长期运营的游戏，分开建立「版本记录」「社区讨论摘要」「媒体评分变化」
+            三类卡片，更利于横向对比。
+        </p>
+        <div class="tip-box">
+            <strong>📌 索引参考</strong>
+            <span>「爱游戏」的资料卡片通常包含来源标签与简短摘要，适合作为二次整理的起点。</span>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要（轻量问答） -->
+    <div class="faq-mini">
+        <h2>常见索引问题 · 摘要</h2>
+        <div class="faq-item">
+            <div class="q">❓ 卡片式索引适合多大规模的资料集？</div>
+            <div class="a">通常适合中等规模（50–300 个条目），通过标签和分类目录保持可检索性；超过 500 条目建议配合搜索表。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">❓ 如何保证信息卡片不被主观评价干扰？</div>
+            <div class="a">卡片标题保持中性（如“版本 2.3 更新内容”），引用原文或数据源时单独标注，事实与观点分层陈列。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">❓ 是否需要为每张卡片标注时间？</div>
+            <div class="a">建议标注“信息采集时间”或“事件发生时间”，尤其是快速变动的运营类游戏，能避免混淆。</div>
+        </div>
+    </div>
+
+    <!-- 简注 -->
+    <div style="margin-top: 2rem; font-size: 0.85rem; color: #7d6f63; border-left: 2px solid #dccfc1; padding-left: 1rem;">
+        页面内容基于通用信息整理方法，不构成特定推荐或评价。卡片结构与标签可根据实际需要调整。
+    </div>
+
+    <footer>
+        资料索引方向 · 米白底色 · 文章板式
+    </footer>
+</div>
+</body>
+</html>
